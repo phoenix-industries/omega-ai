@@ -1,0 +1,18 @@
+{
+  "user_id": "test_user_001",
+  "assessment_overview": "Sample OMEGA assessment",
+  "skills": {
+    "Memory": 85,
+    "Problem Solving": 55,
+    "Visual Skills": 75,
+    "Attention": 60,
+    "Reasoning": 80,
+    "Reaction Speed": 50
+  },
+  "reaction_metrics": {
+    "reaction_time_ms": 850,
+    "missed_targets": 3,
+    "incorrect_clicks": 2
+  },
+  "previous_assessment": null
+}
