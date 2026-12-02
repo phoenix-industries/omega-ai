@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FFFBF5">
+<title>Omega — Companion Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c-primary:#0E9487;--c-light:#2EC4B6;--c-dark:#076B5F;--c-success:#22C55E;--c-warning:#FBBF24;--c-navy:#0F172A;--c-slate:#64748B;--c-border:#E2E8F0;--g:linear-gradient(135deg,#0E9487 0%,#2EC4B6 45%,#3B82F6 100%)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#E2E8F0;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+html[lang=ar] body{font-family:'Cairo',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+.stage{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 20%,rgba(139,92,246,.12),transparent 50%),radial-gradient(circle at 80% 80%,rgba(14,148,135,.10),transparent 50%),#E2E8F0}
+.phone{position:relative;width:375px;height:812px;max-height:calc(100vh - 40px);background:#FFFBF5;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1a1a1a,0 0 0 12px #2a2a2a,0 40px 80px rgba(0,0,0,.35)}
+.phone::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:26px;background:#1a1a1a;border-radius:0 0 18px 18px;z-index:100}
+@media(max-width:480px){body,.stage{background:#FFFBF5}.stage{padding:0}.phone{width:100vw;height:100vh;max-height:100vh;border-radius:0;box-shadow:none}.phone::before{display:none}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(circle at 25% 15%,rgba(255,220,180,.22),transparent 55%),radial-gradient(circle at 80% 85%,rgba(200,180,255,.12),transparent 55%),linear-gradient(180deg,#FFFBF5 0%,#FFF8F0 40%,#FEF5EB 70%,#FFF9F2 100%);transition:background .5s}
+body.kid-theme .screen{font-family:'Fredoka','Cairo',sans-serif;background:radial-gradient(circle at 10% 10%,#FFF0B3 0%,transparent 50%),radial-gradient(circle at 90% 90%,#B3E5FC 0%,transparent 50%),linear-gradient(180deg,#E0F7FA 0%,#E8F5E9 100%)}
+body.kid-theme .call-name,body.kid-theme .status,body.kid-theme .q-name{font-family:'Fredoka','Cairo',sans-serif;font-weight:700}
+body.kid-theme .qcard{border-radius:30px;border-color:#FFD54F;background:#FFFDE7}
+body.kid-theme .tap-mic{background:#FFD54F;color:#E65100;border-color:#FFB300}
+
+/* ✨ Reactions */
+.sparkle{position:absolute;border-radius:50%;pointer-events:none;animation:sparkleFall 2s ease-out forwards;z-index:200;box-shadow:0 0 12px currentColor}
+@keyframes sparkleFall{0%{opacity:0;transform:translateY(-20px) scale(.3)}20%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(420px) scale(.5)}}
+.confetti{position:absolute;width:8px;height:12px;pointer-events:none;animation:confettiFall 2.6s ease-in forwards;z-index:199;border-radius:2px}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(650px) rotate(720deg)}}
+.floating-emoji{position:absolute;font-size:40px;pointer-events:none;animation:floatUp 2s ease-out forwards;z-index:100;filter:drop-shadow(0 4px 6px rgba(0,0,0,.1))}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.8)}50%{opacity:1;transform:translateY(-80px) scale(1.2)}100%{opacity:0;transform:translateY(-180px) scale(1.5)}}
+.score-pop{position:absolute;left:50%;top:40%;font-size:30px;font-weight:800;color:#F59E0B;pointer-events:none;z-index:210;animation:scorePop 1.2s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+@keyframes scorePop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,-20px) scale(1.3)}100%{opacity:0;transform:translate(-50%,-120px) scale(1)}}
+.bubble{position:absolute;border-radius:50%;pointer-events:none;z-index:150;background:radial-gradient(circle at 30% 30%,#fff,rgba(79,195,247,.45));border:2px solid rgba(255,255,255,.8);animation:riseUp 3s ease-out forwards}
+@keyframes riseUp{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-620px) translateX(20px)}}
+
+/* 🎮 Game tiles */
+.kid-game-container{display:flex;gap:8px;justify-content:center;width:100%;padding:8px 4px;flex-wrap:wrap}
+.kid-game-item{width:72px;height:72px;background:linear-gradient(180deg,#fff,#F8FAFC);border:3px solid var(--gc,#B3E5FC);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;box-shadow:0 5px 12px rgba(0,0,0,.1);animation:tilePop .4s both}
+.kid-game-item.sm{width:62px;height:62px;font-size:30px;border-radius:16px}
+.kid-game-item.wd{width:auto;min-width:84px;height:60px;padding:0 14px;font-size:18px;font-weight:800;color:var(--c-navy);border-radius:18px}
+.kid-game-item:hover{transform:translateY(-3px) scale(1.07);border-color:var(--c-primary)}
+.kid-game-item:active{transform:scale(.93)}
+@keyframes tilePop{from{opacity:0;transform:scale(.4) rotate(-10deg)}to{opacity:1;transform:none}}
+.kid-game-item.ok{border-color:#22C55E;background:#DCFCE7;animation:okBounce .5s}
+@keyframes okBounce{40%{transform:scale(1.25)}}
+.kid-game-item.bad{border-color:#EF4444;background:#FEE2E2}
+.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Top bar: close (far left) — stars (far right) */
+.topbar{direction:ltr;position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:52px 16px 0;flex-shrink:0}
+.round-btn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid rgba(14,148,135,.15);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,23,42,.06);flex-shrink:0;transition:.25s}
+.round-btn:hover{background:#fff;transform:rotate(90deg)}
+.round-btn svg{width:15px;height:15px;stroke:var(--c-slate);stroke-width:2.4;fill:none;stroke-linecap:round}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:78px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.95);font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(15,23,42,.08)}
+.badge span{font-size:18px;line-height:1}
+.badge.star{border:2px solid #FFD54F;color:#E65100}
+.badge.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.25)}}
+
+.main-call{position:relative;z-index:5;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 20px 0;text-align:center;overflow-y:auto;scrollbar-width:none}
+.main-call::-webkit-scrollbar{display:none}
+.companion-wrap{display:flex;justify-content:center;align-items:center;width:100%;height:300px;transition:all .6s cubic-bezier(.34,1.56,.64,1);flex-shrink:0;margin-top:6px}
+.companion-wrap.shrunk{height:136px;margin-bottom:4px;margin-top:0}
+.companion{width:250px;height:250px;border-radius:50%;overflow:hidden;box-shadow:0 15px 40px rgba(15,23,42,.15);background:#fff;border:4px solid #fff;transition:all .6s cubic-bezier(.34,1.56,.64,1);position:relative}
+.companion.shrunk{width:120px;height:120px;box-shadow:0 8px 24px rgba(15,23,42,.15)}
+.av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:none;background:#fff}
+.av.on{display:block}
+.companion.shrunk .av{object-position:center 15%}
+body.kid-theme .companion{border-color:#FFD54F}
+.call-name{font-size:18px;font-weight:800;color:var(--c-navy);line-height:1.2;margin-top:2px}
+html[lang=ar] .call-name{font-size:17px}
+.status{font-size:12px;font-weight:500;color:var(--c-slate);min-height:16px}
+html[lang=ar] .status{font-size:13px}
+.transcription-box{width:100%;max-width:320px;min-height:40px;padding:8px 14px;background:rgba(255,255,255,.85);border:1px solid var(--c-border);border-radius:14px;font-size:13px;font-weight:500;color:var(--c-navy);text-align:center;margin-top:2px;display:none;animation:fadeIn .3s ease}
+.transcription-box.show{display:block}
+@keyframes fadeIn{from{opacity:0}}
+.photo-on .transcription-box{display:none!important}
+.qcard{width:100%;max-width:320px;display:none;flex-direction:column;background:#fff;border-radius:22px;padding:12px;border:2px solid var(--c-border);box-shadow:0 12px 30px rgba(15,23,42,.08);flex-shrink:0;margin-top:6px;margin-bottom:8px}
+.qcard.show{display:flex;animation:cardIn .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.q-photo{position:relative;width:100%;border-radius:14px;overflow:hidden;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:72px;color:#fff;font-weight:700;height:170px}
+.q-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.q-photo.gamemode{height:auto;min-height:130px;background:transparent;color:inherit;font-size:16px;flex-direction:column}
+.game-show{font-size:32px;letter-spacing:4px;min-height:10px;padding:4px;text-align:center;line-height:1.3}
+.q-name-area{opacity:0;max-height:0;overflow:hidden;padding:0 6px;transition:.4s}
+.q-name-area.show{opacity:1;max-height:90px;padding:10px 6px 4px}
+.q-name{font-size:18px;font-weight:800;color:var(--c-navy)}
+.q-meta{font-size:12px;color:var(--c-slate);font-weight:700;margin-top:3px}
+html[lang=ar] .q-name,html[lang=ar] .q-meta{font-family:'Cairo',sans-serif}
+
+.actions{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 12px 16px;flex-shrink:0}
+.tap-mic{display:none;padding:10px 20px;border-radius:999px;background:rgba(14,148,135,.1);color:var(--c-primary);font-size:13px;font-weight:700;border:1.5px solid rgba(14,148,135,.3);align-items:center;gap:6px}
+.tap-mic.show{display:inline-flex;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-3px)}}
+
+/* 🎮 Fixed game panel (always on screen) */
+.gpanel{width:100%;max-width:352px;background:rgba(255,255,255,.97);border:1.5px solid var(--c-border);border-radius:24px;padding:9px 10px 11px;box-shadow:0 14px 34px rgba(15,23,42,.14);transition:opacity .3s}
+.gpanel.off{opacity:.45;pointer-events:none}
+.gpanel.hint{animation:hintGlow 1.2s ease-in-out 5}
+@keyframes hintGlow{50%{box-shadow:0 0 0 5px rgba(46,196,182,.4),0 14px 34px rgba(15,23,42,.14);transform:translateY(-3px)}}
+.gp-title{font-size:12px;font-weight:800;color:var(--c-slate);text-align:center;margin-bottom:7px}
+.gp-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.gp-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;min-height:50px;border-radius:15px;background:#F1F5F9;border:2px solid transparent;font-size:10.5px;font-weight:800;color:var(--c-slate);transition:.25s;line-height:1.15;text-align:center}
+.gp-tab .ti{font-size:19px}
+.gp-tab:active{transform:scale(.94)}
+.gp-tab.on{background:var(--cc);color:#fff;transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.gp-grid{display:flex;gap:8px;justify-content:center}
+.gp-card{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;border-radius:18px;background:#fff;border:2.5px solid var(--cc);color:var(--c-navy);font-size:11.5px;font-weight:800;line-height:1.2;text-align:center;animation:cardPop .45s both;transition:transform .2s,background .2s,color .2s,box-shadow .2s;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.gp-card .gi{font-size:28px;line-height:1}
+.gp-card:hover,.gp-card.sel{background:var(--cc);color:#fff;transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.18)}
+.gp-card:active{transform:scale(.92)}
+@keyframes cardPop{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+
+.end{position:absolute;inset:0;background:rgba(15,23,42,.35);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:300;padding:30px}
+.end.show{display:flex;animation:fi .3s}@keyframes fi{from{opacity:0}}
+.end-card{background:#fff;border-radius:24px;padding:26px 22px 20px;max-width:320px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(15,23,42,.25);animation:cp .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cp{0%{transform:scale(.85);opacity:0}100%{transform:scale(1)}}
+.end-icon{width:64px;height:64px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 12px 30px rgba(14,148,135,.35)}
+.end-icon svg{width:30px;height:30px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.end-title{font-size:19px;font-weight:800;color:var(--c-navy)}.end-desc{font-size:12.5px;color:var(--c-slate);line-height:1.55;font-weight:500}
+html[lang=ar] .end-title{font-size:18px}html[lang=ar] .end-desc{font-size:13.5px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.stat{flex:1;min-width:28%;padding:12px 8px;background:#F8FAFC;border:1.5px solid var(--c-border);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.stat b{font-size:18px;font-weight:800;color:var(--c-primary);line-height:1}.stat span{font-size:10px;font-weight:700;color:var(--c-slate)}
+.end-btn{width:100%;padding:14px;background:var(--g);color:#fff;font-size:14.5px;font-weight:700;border-radius:14px;box-shadow:0 10px 24px rgba(14,148,135,.3)}
+html[lang=ar] .end-btn{font-size:15.5px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone"><div class="screen" id="mainScreen">
+
+  <div class="topbar">
+    <button class="round-btn" id="closeBtn" aria-label="Close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="badge star" id="starBadge"><span>⭐</span><b id="starNum">0</b></div>
+  </div>
+
+  <div class="main-call">
+    <div class="companion-wrap" id="avatarWrap">
+      <div class="companion" id="companionBox">
+        <img class="av" id="avListen" alt="Omega">
+        <img class="av" id="avClap0" alt="">
+        <img class="av" id="avClap1" alt="">
+        <img class="av" id="avSad" alt="">
+        <video class="av" id="avVideo" loop muted playsinline></video>
+      </div>
+    </div>
+
+    <div class="call-name" id="callName">Omega</div>
+    <div class="status" id="statusText">…</div>
+    <div class="transcription-box" id="aiText"></div>
+
+    <div class="qcard" id="qcard">
+      <div class="q-photo" id="qPhoto"></div>
+      <div class="q-name-area" id="qNameArea"><div class="q-name" id="qName"></div><div class="q-meta" id="qMeta"></div></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="tap-mic" id="tapMicBtn" onclick="toggleConnection()">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.4"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+      <span id="tapMicText">دوس للتحدث</span>
+    </button>
+
+    <div class="gpanel off" id="gpanel">
+      <div class="gp-title" id="gpTitle"></div>
+      <div class="gp-tabs" id="gpTabs"></div>
+      <div class="gp-grid" id="gpGrid"></div>
+    </div>
+  </div>
+
+  <div class="end" id="end"><div class="end-card">
+    <div class="end-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="end-title" id="endTitle"></div><div class="end-desc" id="endDesc"></div>
+    <div class="stats" id="endStats"></div><span id="lblTime" style="display:none"></span>
+    <button class="end-btn" id="endBtn"></button>
+  </div></div>
+
+</div></div></div>
+
+<script type="module">
+import { GoogleGenAI, Modality } from "https://esm.sh/@google/genai";
+
+/* ====================================================
+   AVATARS
+==================================================== */
+const AVATAR_IMAGES = {
+  adult: {
+    listen: 'الافاتار الكبير واليوزر بيتكلم .jpg',
+    speakVideo: 'video_adult.mp4',
+    clap: ['الكبار تسقيفه 1.jpg', 'الكبار تسقيفه 2.jpg'],
+    sad: 'الكبار جاوب غلط.jpg'
+  },
+  kid: {
+    listen: 'الصغير واليوزر بيتكلم.jpg',
+    speakVideo: 'video_kid.mp4',
+    clap: ['اطفال تسقيفه 1.jpg', 'اطفال تسقيفه مقفوله.jpg'],
+    sad: 'الصغير جاوب غبط.jpg'
+  }
+};
+
+const I18N = {
+  en: { connecting:'Connecting…', micOn:'Turning on the microphone…', speaking:'Omega is talking', listening:'Listening to you…',
+    waitingYou:'Waiting for your answer', loadingGame:'Loading the game…', error:'Connection error. Tap to try again',
+    micDenied:'Please allow the microphone, then tap to retry', offline:'No internet connection', reconnecting:'Reconnecting…',
+    unlock:'Tap anywhere to turn on the sound', ended:'Call ended', tapStart:'Tap to start', reconnect:'Reconnect',
+    pickGame:'Pick a game you like',
+    endTitle:'Well done!', endDesc:'Your memory worked nicely today. See you soon.',
+    endTitleKid:'You are a hero!', endDescKid:'You played so well today. See you soon!',
+    time:'Time', home:'Back to Home', games:'Games', correct:'Correct', stars:'Stars', level:'Level',
+    viewed:'Memories seen' },
+  ar: { connecting:'لحظة…', micOn:'بنفعّل الميكروفون…', speaking:'أوميجا بتتكلم', listening:'سامعك…',
+    waitingYou:'مستني إجابتك', loadingGame:'بنجهّز اللعبة…', error:'حصلت مشكلة في الاتصال. دوس عشان نحاول تاني',
+    micDenied:'اسمح بالميكروفون وبعدين دوس عشان نحاول تاني', offline:'مفيش اتصال بالإنترنت', reconnecting:'بنعيد الاتصال…',
+    unlock:'دوس في أي مكان عشان نشغّل الصوت', ended:'المكالمة خلصت', tapStart:'دوس للبدء', reconnect:'إعادة الاتصال',
+    pickGame:'اختار اللعبة اللي تعجبك',
+    endTitle:'برافو عليك!', endDesc:'ذاكرتك اشتغلت حلو النهاردة. أشوفك قريب.',
+    endTitleKid:'يا بطل يا شاطر!', endDescKid:'لعبت حلو أوي النهاردة. نتقابل قريب!',
+    time:'المدة', home:'رجوع للرئيسية', games:'ألعاب', correct:'إجابات صح', stars:'نجوم', level:'المستوى',
+    viewed:'ذكريات اتشافت' }
+};
+
+const $ = id => document.getElementById(id);
+const DEBUG = new URLSearchParams(location.search).has('debug');   // open the page with ?debug=1 to see a live log
+let dbgEl = null;
+function dbg(m) {
+  if (!DEBUG) return;
+  if (!dbgEl) { dbgEl = document.createElement('div'); dbgEl.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(0,0,0,.88);color:#0f0;font:11px/1.4 monospace;padding:6px;z-index:9999;direction:ltr;text-align:left;user-select:text;white-space:pre-wrap'; document.body.appendChild(dbgEl); }
+  dbgEl.textContent += new Date().toLocaleTimeString() + ' ' + m + '\n'; dbgEl.scrollTop = dbgEl.scrollHeight;
+}
+window.addEventListener('error', e => dbg('JS ERROR: ' + e.message));
+window.addEventListener('unhandledrejection', e => dbg('PROMISE ERROR: ' + (e.reason && e.reason.message || e.reason)));
+let lang = localStorage.getItem('omega_lang') === 'ar' ? 'ar' : 'en';
+
+const S = {
+  speaking:false, start:Date.now(), ended:false,
+  viewed:0, discussed:new Set(), curMemId:null, persona:'adult', age:0, isReacting:false
+};
+
+/* ====================================================
+   SFX
+==================================================== */
+let sfxCtx = null;
+function getSfxCtx() {
+  if (!sfxCtx) { try { sfxCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume().catch(()=>{});
+  return sfxCtx;
+}
+function playClapSound() {
+  const ctx = getSfxCtx(); if (!ctx) return;
+  const bufSize = Math.floor(ctx.sampleRate * 0.06);
+  const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) data[i] = (Math.random()*2-1) * Math.pow(1 - i/bufSize, 4);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const filter = ctx.createBiquadFilter(); filter.type='bandpass';
+  filter.frequency.value = 1200; filter.Q.value = 3;
+  const gain = ctx.createGain(); gain.gain.value = 0.22;
+  src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  src.start();
+}
+function playSuccessSound() {
+  const ctx = getSfxCtx(); if (!ctx) return;
+  const now = ctx.currentTime;
+  [523.25, 659.25, 783.99].forEach((freq, i) => {
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, now + i*0.1);
+    gain.gain.linearRampToValueAtTime(0.2, now + i*0.1 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i*0.1 + 0.35);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now + i*0.1); osc.stop(now + i*0.1 + 0.4);
+  });
+}
+function playWrongSound() {
+  const ctx = getSfxCtx(); if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator(); const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(330, now);
+  osc.frequency.exponentialRampToValueAtTime(220, now + 0.25);
+  gain.gain.setValueAtTime(0.15, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.35);
+}
+
+/* ====================================================
+   AVATAR (stacked layers: no src swapping = smooth clap loop)
+==================================================== */
+const AV = { listen:$('avListen'), c0:$('avClap0'), c1:$('avClap1'), sad:$('avSad'), video:$('avVideo') };
+let reactInterval = null, reactTimeout = null;
+
+function showAv(k) {
+  for (const n in AV) AV[n].classList.toggle('on', n === k);
+  if (k === 'video') AV.video.play().catch(() => {}); else AV.video.pause();
+}
+function updateAvatarImage(state, index = 0) {
+  if (state === 'speaking') showAv('video');
+  else if (state === 'happy') showAv(index ? 'c1' : 'c0');
+  else if (state === 'sad') showAv('sad');
+  else showAv('listen');
+}
+function setAvatarSize(isLarge) {
+  $('avatarWrap').classList.toggle('shrunk', !isLarge);
+  $('companionBox').classList.toggle('shrunk', !isLarge);
+}
+function bigAvatar() { return !gameActive && !$('qcard').classList.contains('show'); }
+function refreshAvatarSize() { setAvatarSize(bigAvatar()); }
+function restoreAvatar() {
+  if (S.isReacting) return;
+  if (S.speaking) { updateAvatarImage('speaking'); setAvatarSize(false); }
+  else { updateAvatarImage('listen'); refreshAvatarSize(); }
+}
+function startTalkingAnimation() {
+  if (S.isReacting) return;
+  setAvatarSize(false);
+  updateAvatarImage('speaking');
+}
+function stopTalkingAnimation() {
+  if (!S.isReacting) updateAvatarImage('listen');
+}
+
+function spawnSparklesAndConfetti() {
+  const container = $('mainScreen');
+  const colors = ['#FFD700','#FF69B4','#00CED1','#FF4500','#32CD32','#9370DB','#FF6347','#FF1493'];
+  for (let i = 0; i < 22; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.style.left = (Math.random() * 100) + '%';
+    sp.style.top = (Math.random() * 25) + '%';
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    sp.style.background = c; sp.style.color = c;
+    sp.style.animationDelay = (Math.random() * 0.5) + 's';
+    const size = Math.random() * 10 + 6;
+    sp.style.width = size + 'px'; sp.style.height = size + 'px';
+    container.appendChild(sp);
+    setTimeout(() => sp.remove(), 2500);
+  }
+  for (let i = 0; i < 35; i++) {
+    const cf = document.createElement('div');
+    cf.className = 'confetti';
+    cf.style.left = (Math.random() * 100) + '%';
+    cf.style.top = '-20px';
+    cf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    cf.style.animationDelay = (Math.random() * 0.6) + 's';
+    container.appendChild(cf);
+    setTimeout(() => cf.remove(), 3200);
+  }
+}
+function popFloatingEmojis() {
+  if (S.persona !== 'kid') return;
+  const emojis = ['🌟','💖','🎉','⭐','👏','🎈','🫧','🏆'];
+  const container = $('mainScreen');
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-emoji';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 80 + 10 + '%';
+    el.style.top = Math.random() * 40 + 30 + '%';
+    el.style.animationDelay = (Math.random() * 0.4) + 's';
+    el.style.fontSize = (Math.random() * 20 + 30) + 'px';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 2500);
+  }
+}
+function popScore(text) {
+  const el = document.createElement('div'); el.className = 'score-pop'; el.textContent = text;
+  $('mainScreen').appendChild(el); setTimeout(() => el.remove(), 1300);
+}
+function bump(id) { const e = $(id); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
+
+/* 🎉 Happy = two clap images looping (open / closed hands) + sfx + sparkles. Sad = sad image. */
+function triggerReaction(type, duration = 3000) {
+  if (reactInterval) { clearInterval(reactInterval); reactInterval = null; }
+  if (reactTimeout) { clearTimeout(reactTimeout); reactTimeout = null; }
+  S.isReacting = true;
+  setAvatarSize(false);
+
+  if (type === 'happy') {
+    let idx = 0;
+    updateAvatarImage('happy', idx); playClapSound();
+    reactInterval = setInterval(() => {
+      idx = (idx + 1) % 2;
+      updateAvatarImage('happy', idx); playClapSound();
+    }, 300);
+    spawnSparklesAndConfetti(); popFloatingEmojis(); playSuccessSound();
+  } else if (type === 'sad') {
+    updateAvatarImage('sad'); playWrongSound();
+  }
+
+  reactTimeout = setTimeout(() => {
+    if (reactInterval) { clearInterval(reactInterval); reactInterval = null; }
+    S.isReacting = false;
+    restoreAvatar();
+  }, duration);
+}
+
+function setPersona(key, save) {
+  S.persona = key;
+  if (key === 'kid') {
+    document.body.classList.add('kid-theme');
+    document.documentElement.style.setProperty('--c-primary', '#FF9800');
+    document.documentElement.style.setProperty('--c-light', '#FFD54F');
+  } else {
+    document.body.classList.remove('kid-theme');
+    document.documentElement.style.setProperty('--c-primary', '#0E9487');
+    document.documentElement.style.setProperty('--c-light', '#2EC4B6');
+  }
+  const im = AVATAR_IMAGES[key];
+  AV.listen.src = encodeURI(im.listen);
+  AV.c0.src = encodeURI(im.clap[0]);
+  AV.c1.src = encodeURI(im.clap[1]);
+  AV.sad.src = encodeURI(im.sad);
+  AV.video.src = encodeURI(im.speakVideo);
+  [im.clap[0], im.clap[1], im.sad].forEach(f => { const p = new Image(); p.src = encodeURI(f); });  // preload so the clap loop never flickers
+  showAv('listen');
+  $('callName').textContent = 'Omega';
+  if (save) { try { localStorage.setItem('omega_avatar_persona', key); } catch(e){} }
+}
+
+function pickPersona() {
+  let age = 0;
+  if (localStorage.getItem('omega_account_type') === 'caregiver') {
+    try {
+      const arr = JSON.parse(localStorage.getItem('omega_care_persons') || '[]');
+      const id = localStorage.getItem('omega_current_person_id');
+      const p = arr.find(x => String(x.id) === String(id)) || arr[0] || {};
+      age = parseInt(p.age) || 0;
+    } catch(e){}
+  } else {
+    age = parseInt(localStorage.getItem('omega_user_age') || localStorage.getItem('omega_age')) || 0;
+  }
+  S.age = age;
+  if (age > 0) return (age <= 12) ? 'kid' : 'adult';
+  const saved = localStorage.getItem('omega_avatar_persona');
+  if (saved === 'kid' || saved === 'adult') return saved;
+  return 'adult';
+}
+
+/* ====================================================
+   CARD
+==================================================== */
+function showCard(title, imageUrl, meta, fallbackUrl) {
+  const ph = $('qPhoto'); ph.innerHTML = ''; ph.className = 'q-photo';
+  if (imageUrl) {
+    const im = new Image(); let tried = false;
+    im.onload = () => dbg('photo LOADED ok (' + im.naturalWidth + 'x' + im.naturalHeight + ')');
+    im.onerror = () => {
+      dbg('photo FAILED to load: ' + String(im.src).slice(0, 80));
+      if (!tried && fallbackUrl) { tried = true; im.src = fallbackUrl; return; }   // second chance: direct /static_memories/<file>
+      ph.innerHTML = ''; ph.textContent = '💜';
+    };
+    im.src = imageUrl; ph.appendChild(im);
+  }
+  else { ph.textContent = '💜'; }
+  $('qName').textContent = title || '';
+  $('qMeta').textContent = meta || '';
+  $('qNameArea').classList.toggle('show', !!title);
+  $('qcard').classList.add('show');
+  setAvatarSize(false);
+}
+
+/* ====================================================
+   GAMES (scored from real taps, difficulty rises slowly with level 1-5)
+   Adults get more mature / more demanding versions of the games.
+==================================================== */
+const K = { games:0, correct:0, stars:0, points:0, level:1 };
+let gameActive = false, gameTimers = [], selGame = '';
+let lastGameType = '';
+const AN = [['🐶','الكلب'],['🐱','القطة'],['🐰','الأرنب'],['🐻','الدب'],['🦁','الأسد'],['🐸','الضفدع'],['🐵','القرد'],['🐘','الفيل'],['🐟','السمكة'],['🐦','العصفورة'],['🐢','السلحفاة']];
+const COL = [['🔴','الأحمر'],['🔵','الأزرق'],['🟡','الأصفر'],['🟢','الأخضر'],['🟣','البنفسجي'],['🟠','البرتقالي']];
+const FR = ['🍎','🍌','🍇','🍓','🍊','🍉'];
+const OBJ = ['🔑','👓','☕','📱','⌚','📖','🌹','🍵','🧣','🕯️','📷','🎧','🧭','🔦','🕰️'];
+const SIM = [['⬅️','➡️'],['🔺','🔻'],['🍎','🍅'],['🔔','🔕'],['🔼','🔽'],['◀️','▶️'],['🌕','🌝'],['🕐','🕜'],['🌗','🌓']];
+const TRIVIA = [
+  ['أطول نهر في إفريقيا؟','النيل',['الكونغو','النيجر','الزمبيزي']],
+  ['عاصمة اليابان؟','طوكيو',['سول','بكين','بانكوك']],
+  ['كام عدد أضلاع المسدس؟','6',['5','7','8']],
+  ['أكبر كوكب في المجموعة الشمسية؟','المشتري',['زحل','نبتون','الأرض']],
+  ['مين كتب كتاب "الأيام"؟','طه حسين',['نجيب محفوظ','توفيق الحكيم','العقاد']],
+  ['الجذر التربيعي لـ 144؟','12',['11','13','14']],
+  ['العنصر اللي رمزه Au؟','الذهب',['الفضة','الحديد','النحاس']],
+  ['اتفتحت قناة السويس في سنة؟','1869',['1859','1879','1899']],
+  ['عاصمة المغرب؟','الرباط',['الدار البيضاء','تونس','طرابلس']],
+  ['أعلى قمة جبل في العالم؟','إيفرست',['كليمنجارو','إلبرز','مون بلان']],
+  ['مين رسم لوحة الموناليزا؟','دا فينشي',['بيكاسو','فان جوخ','مايكل أنجلو']],
+  ['أكبر محيط في العالم؟','الهادي',['الأطلسي','الهندي','المتجمد الشمالي']],
+  ['مين غنّت "أنت عمري"؟','أم كلثوم',['فيروز','أسمهان','ليلى مراد']],
+  ['أسرع حيوان بري؟','الفهد',['الأسد','الحصان','الغزال']],
+  ['الغاز اللي الجسم محتاجه في التنفس؟','الأكسجين',['النيتروجين','الهيدروجين','الهيليوم']],
+  ['كام يوم في السنة الكبيسة؟','366',['364','365','367']],
+  ['عاصمة إيطاليا؟','روما',['ميلانو','فينسيا','نابولي']],
+  ['كام دقيقة في 3 ساعات؟','180',['120','150','240']],
+  ['أصغر دولة في العالم مساحة؟','الفاتيكان',['موناكو','مالطا','سان مارينو']],
+  ['مين مؤلف رواية "ثرثرة فوق النيل"؟','نجيب محفوظ',['يوسف إدريس','إحسان عبد القدوس','يحيى حقي']],
+  ['أول رئيس لجمهورية مصر؟','محمد نجيب',['جمال عبد الناصر','أنور السادات','حسني مبارك']],
+  ['كام عدد القارات؟','7',['5','6','8']],
+  ['مين اخترع المصباح الكهربائي التجاري؟','إديسون',['تسلا','نيوتن','أينشتاين']],
+  ['أكبر دولة في العالم مساحة؟','روسيا',['كندا','الصين','أمريكا']],
+  ['الحرب العالمية الثانية انتهت في سنة؟','1945',['1939','1943','1948']],
+  ['أقرب كوكب للشمس؟','عطارد',['الزهرة','المريخ','الأرض']],
+  ['عاصمة كندا؟','أوتاوا',['تورنتو','فانكوفر','مونتريال']],
+  ['الجذر التكعيبي لـ 27؟','3',['2','4','9']],
+  ['كام لاعب في فريق الكورة جوه الملعب؟','11',['9','10','12']]
+];
+const WORDSETS = [
+  ['تفاح','موز','برتقال','عنب','مانجا','خوخ'],
+  ['قطة','أسد','حصان','جمل','أرنب','ذئب'],
+  ['كرسي','سرير','ترابيزة','دولاب','كنبة'],
+  ['القاهرة','الإسكندرية','أسوان','الأقصر','طنطا'],
+  ['أحمر','أزرق','أخضر','أصفر','بنفسجي'],
+  ['طبيب','مهندس','معلم','محاسب','صيدلي'],
+  ['عربية','قطر','طيارة','مركب','أتوبيس'],
+  ['ملعقة','شوكة','سكينة','طبق','كوباية']
+];
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const tell = t => { try { if (session) session.sendRealtimeInput({ text: t }); } catch (e) {} };
+function setStatus(k) { $('statusText').textContent = I18N[lang][k] || k; }
+function nOpts() { return Math.min(5, 3 + Math.floor((K.level - 1) / 2)); }
+function numOpts(ans, wide) {
+  const s = new Set([ans]);
+  (wide ? [1, -1, 2, -2, 5, -5, 10, -10, 20, -20] : [1, -1, 2, -2, 3, -3]).forEach(d => { if (ans + d >= 0) s.add(ans + d); });
+  const rest = shuffle([...s].filter(x => x !== ans)).slice(0, (wide ? 5 : nOpts()) - 1);
+  return shuffle([ans, ...rest]).map(v => ({ t: String(v), v }));
+}
+function updateHud() { $('starNum').textContent = K.stars; }
+
+/* Categories (general names) + games inside each */
+const CATS = [
+  { id:'memory',    ic:'🧠', c:'#8B5CF6', en:'Memory',          ar:'الذاكرة' },
+  { id:'attention', ic:'👀', c:'#F59E0B', en:'Attention',       ar:'الانتباه' },
+  { id:'problem',   ic:'🧩', c:'#10B981', en:'Problem Solving', ar:'حل المشكلات' },
+  { id:'numbers',   ic:'🔢', c:'#3B82F6', en:'Numbers',         ar:'الحساب' }
+];
+const GAMES = {
+  vanish:  { ic:'🫥', en:'What vanished?',   ar:'إيه اللي اختفى؟' },
+  match:   { ic:'🃏', en:'Match pairs',      ar:'كروت متشابهة' },
+  animal:  { ic:'🐶', en:'Find the animal',  ar:'فين الحيوان؟' },
+  odd:     { ic:'🔎', en:'Odd one out',      ar:'الشكل المختلف' },
+  color:   { ic:'🎨', en:'Find the color',   ar:'دوّر على اللون' },
+  count:   { ic:'🧮', en:'Count them',       ar:'عدّ الحاجات' },
+  pattern: { ic:'🔁', en:'Complete pattern', ar:'كمّل النمط' },
+  order:   { ic:'📶', en:'Put in order',     ar:'رتّب الأرقام' },
+  math:    { ic:'➕', en:'Quick math',       ar:'حساب سريع' },
+  missing: { ic:'❓', en:'Missing number',   ar:'الرقم الناقص' },
+  wordodd: { ic:'🔤', en:'Odd word',         ar:'الكلمة الغريبة' },
+  trivia:  { ic:'🎓', en:'Trivia',           ar:'ثقافة عامة' }
+};
+const CAT_GAMES = {
+  adult: { memory:['vanish','match'], attention:['odd','count'],          problem:['pattern','wordodd','trivia'], numbers:['math','missing','order'] },
+  kid:   { memory:['vanish','match'], attention:['animal','odd','color'], problem:['pattern','order'],          numbers:['count','math','missing'] }
+};
+function catOfGame(t) { for (const c of CATS) if (CAT_GAMES[S.persona][c.id].includes(t)) return c; return CATS[0]; }
+
+function makeGame(force) {
+  const A = S.persona === 'adult', L = K.level, n = nOpts();
+  const types = Object.values(CAT_GAMES[S.persona]).flat();
+  let t = types.includes(force) ? force : '';
+  if (!t) { do { t = types[rnd(types.length)]; } while (t === lastGameType && types.length > 1); }
+  lastGameType = t;
+  const g = { type: t };
+
+  if (t === 'animal') {
+    const o = pick(AN, n); g.q = `فين ${o[0][1]}؟ 🔎`; g.opts = shuffle(o).map(x => ({ t: x[0], v: x[0] })); g.ans = o[0][0]; g.ansText = o[0][1];
+  } else if (t === 'odd') {
+    const [a, b] = A ? shuffle(SIM[rnd(SIM.length)]) : pick(FR.concat(AN.map(x => x[0])), 2), size = A ? Math.min(20, 10 + 2 * L) : Math.min(9, 4 + L), idx = rnd(size);
+    if (A) g.small = true;
+    g.q = 'اكتشف الشكل المختلف 👀'; g.opts = Array.from({ length: size }, (_, i) => ({ t: i === idx ? b : a, v: i })); g.ans = idx; g.ansText = b;
+  } else if (t === 'count') {
+    const e = pick(['⭐', '🍎', '🎈', '🐟'], 1)[0];
+    if (A) {
+      const c = 6 + rnd(Math.min(6, 2 + L)), d = pick(['🌸', '🍋', '🔔', '🧩', '🚗'], 1)[0], nd = 8 + rnd(7);
+      g.q = `كام ${e} بس هنا؟ (من غير الباقي)`; g.show = shuffle([...Array(c).fill(e), ...Array(nd).fill(d)]).join(' ');
+      g.opts = numOpts(c, true); g.ans = c; g.ansText = String(c);
+    } else {
+      const c = 2 + rnd(Math.min(5, 1 + L));
+      g.q = `كام ${e} هنا؟`; g.show = e.repeat(c); g.opts = numOpts(c); g.ans = c; g.ansText = String(c);
+    }
+  } else if (t === 'vanish') {
+    const pool = A ? OBJ : AN.map(x => x[0]), cnt = A ? Math.min(9, 6 + L) : Math.min(5, 2 + L);
+    const items = pick(pool, cnt), miss = items[rnd(cnt)];
+    g.q = 'افتكر الحاجات دي… 🧠'; g.preview = items.join(' '); g.after = items.filter(x => x !== miss).join(' ');
+    g.q2 = 'إيه اللي اختفى؟ 🫥'; g.opts = shuffle([miss, ...pick(pool.filter(x => !items.includes(x)), A ? 3 : 2)]).map(x => ({ t: x, v: x })); g.ans = miss; g.ansText = miss;
+    g.hold = A ? cnt * 800 + 1200 : cnt * 1200 + 1500;
+  } else if (t === 'color') {
+    const tg = COL[rnd(COL.length)], o = shuffle([tg, ...pick(COL.filter(x => x !== tg), n - 1)]);
+    g.q = `دوس على اللون ${tg[1]} 🎨`; g.opts = o.map(x => ({ t: x[0], v: x[0] })); g.ans = tg[0]; g.ansText = tg[1];
+  } else if (t === 'pattern') {
+    const cs = pick(['🔴', '🔵', '🟡', '🟢', '🟣', '🟠'], 4), [a, b, c, d] = cs;
+    if (A) {
+      if (L < 2) { g.show = [a, a, b, c, a, a, b, '❓'].join(' '); g.ans = c; }
+      else if (L < 4) { g.show = [a, b, b, c, c, c, a, b, b, '❓'].join(' '); g.ans = c; }
+      else { g.show = [a, b, c, c, b, a, a, b, c, c, b, '❓'].join(' '); g.ans = a; }
+      g.opts = shuffle([a, b, c, d]);
+    } else if (L < 3) { g.show = [a, b, a, b, a, '❓'].join(' '); g.opts = shuffle([a, b, d]); g.ans = b; }
+    else { g.show = [a, b, c, a, b, '❓'].join(' '); g.opts = shuffle([a, b, c, d]); g.ans = c; }
+    g.opts = g.opts.map(x => ({ t: x, v: x })); g.q = 'كمّل النمط 🔁'; g.ansText = g.ans;
+  } else if (t === 'missing') {
+    let arr, h;
+    if (A) {
+      const ty = rnd(L > 1 ? 5 : 3);
+      if (ty === 0) { const st = 5 + rnd(50), step = [3, 4, 6, 7, 8, 9, 12][rnd(7)]; arr = Array.from({ length: 6 }, (_, i) => st + i * step); }
+      else if (ty === 1) { const st = 1 + rnd(4), r = 2 + rnd(2); arr = Array.from({ length: 5 }, (_, i) => st * Math.pow(r, i)); }
+      else if (ty === 2) { const k = 2 + rnd(6); arr = Array.from({ length: 5 }, (_, i) => (k + i) * (k + i)); }
+      else if (ty === 3) { arr = [1 + rnd(5), 1 + rnd(5)]; for (let i = 2; i < 6; i++) arr.push(arr[i - 1] + arr[i - 2]); }
+      else { const st = 1 + rnd(10); arr = [st]; for (let i = 1; i < 6; i++) arr.push(arr[i - 1] + 1 + i * 2); }
+      h = 2 + rnd(arr.length - 3);
+    } else {
+      const st = 1 + rnd(5), step = L > 2 ? 2 : 1; arr = Array.from({ length: 5 }, (_, i) => st + i * step); h = 1 + rnd(3);
+    }
+    g.q = 'إيه الرقم الناقص؟ 🔢'; g.show = arr.map((x, i) => i === h ? '❓' : x).join('  '); g.opts = numOpts(arr[h], A); g.ans = arr[h]; g.ansText = String(arr[h]);
+  } else if (t === 'math') {
+    let a, b, r, txt;
+    if (A) {
+      const op = rnd(L > 2 ? 7 : 6);
+      if (op === 0) { a = 25 + rnd(70); b = 18 + rnd(60); r = a + b; txt = `${a} + ${b}`; }
+      else if (op === 1) { a = 80 + rnd(120); b = 17 + rnd(60); r = a - b; txt = `${a} − ${b}`; }
+      else if (op === 2) { a = 6 + rnd(9); b = 6 + rnd(9); r = a * b; txt = `${a} × ${b}`; }
+      else if (op === 3) { a = 6 + rnd(7); b = 6 + rnd(7); const c = 11 + rnd(40); r = a * b + c; txt = `${a} × ${b} + ${c}`; }
+      else if (op === 4) { a = 3 + rnd(13); b = 3 + rnd(13); const c = 3 + rnd(7); r = (a + b) * c; txt = `(${a} + ${b}) × ${c}`; }
+      else if (op === 5) { b = 3 + rnd(9); r = 6 + rnd(15); a = b * r; txt = `${a} ÷ ${b}`; }
+      else { const p = [10, 20, 25, 50][rnd(4)], base = 20 * (2 + rnd(15)); r = base * p / 100; txt = `${p}% من ${base}`; }
+    } else { a = 1 + rnd(3 + L); b = 1 + rnd(3 + L); r = a + b; txt = `${a} + ${b}`; }
+    g.q = `${txt} = ❓`; g.opts = numOpts(r, A); g.ans = r; g.ansText = String(r);
+  } else if (t === 'match') {
+    const pairs = A ? Math.min(8, 5 + L) : Math.min(4, 2 + Math.ceil(L / 2));
+    const e = pick(A ? OBJ.concat(FR) : AN.map(x => x[0]).concat(FR), pairs);
+    g.q = 'لاقي الكروت المتشابهة 🃏'; g.cards = shuffle([...e, ...e]); g.ansText = 'الكروت المتشابهة';
+  } else if (t === 'wordodd') {
+    const HARDW = [
+      [['باريس','لندن','مدريد','روما','برلين'], ['مصر','البرازيل','اليابان']],
+      [['النيل','الدانوب','الأمازون','المسيسيبي'], ['الهرم','القلعة','المتحف']],
+      [['طماطم','خيار','جزر','بصل','كوسة'], ['تفاح','موز','مانجا']],
+      [['نجيب محفوظ','طه حسين','توفيق الحكيم','العقاد'], ['أم كلثوم','عبد الوهاب','فيروز']],
+      [['مطرقة','مفك','منشار','مفتاح ربط'], ['ملعقة','شوكة','سكينة']]
+    ];
+    let main, intruder;
+    if (L >= 2 && rnd(2) === 0) { const h = HARDW[rnd(HARDW.length)]; main = pick(h[0], 4); intruder = h[1][rnd(h[1].length)]; }
+    else { const sets = pick(WORDSETS, 2); main = pick(sets[0], 4); intruder = sets[1][rnd(sets[1].length)]; }
+    g.q = 'أي كلمة مش من نفس المجموعة؟ 🧩'; g.opts = shuffle([...main, intruder]).map(x => ({ t: x, v: x })); g.ans = intruder; g.ansText = intruder;
+  } else if (t === 'trivia') {
+    const q = TRIVIA[rnd(TRIVIA.length)];
+    g.q = q[0]; g.opts = shuffle([q[1], ...q[2]]).map(x => ({ t: x, v: x })); g.ans = q[1]; g.ansText = q[1];
+  } else {
+    const c = A ? 5 + Math.min(3, L - 1) : 3 + Math.min(2, L - 1);
+    const vals = A ? pick(Array.from({ length: 190 }, (_, i) => i + 10), c) : Array.from({ length: c }, (_, i) => i + 1);
+    const desc = A && rnd(2) === 1;
+    g.type = 'order'; g.seq = [...vals].sort((x, y) => desc ? y - x : x - y);
+    g.q = desc ? 'دوس على الأرقام من الأكبر للأصغر 👆' : 'دوس على الأرقام من الأصغر للأكبر 👆';
+    g.opts = shuffle(vals).map(v => ({ t: String(v), v })); g.ansText = desc ? 'من الأكبر للأصغر' : 'من الأصغر للأكبر';
+  }
+  return g;
+}
+function spawnBubbles() {
+  const c = $('mainScreen');
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('div'); b.className = 'bubble';
+    const s = 16 + rnd(34); b.style.cssText = `left:${rnd(90)}%;bottom:-40px;width:${s}px;height:${s}px;animation-delay:${Math.random() * .5}s`;
+    c.appendChild(b); setTimeout(() => b.remove(), 3200);
+  }
+}
+function endGameUi() {
+  gameTimers.forEach(clearTimeout); gameTimers = []; gameActive = false; selGame = ''; markSel();
+  $('qcard').classList.remove('show'); $('qPhoto').className = 'q-photo'; $('qPhoto').innerHTML = ''; $('qName').textContent = ''; $('qMeta').textContent = '';
+  if (!S.speaking && !S.isReacting) refreshAvatarSize();
+}
+
+function launchGame(force) {
+  if (!session) return;
+  const A = S.persona === 'adult', who = A ? 'اليوزر' : 'الطفل';
+  if (gameActive) endGameUi();
+  hideCurrentMemory(); kidMemoryActive = false; act = null; pendingAct = null; memorySessionActive = false;
+  conversationPhase = 'GAME';
+  const g = makeGame(force);
+  gameActive = true; selGame = g.type; markSel(); setStatus('loadingGame'); cutAI(); setAvatarSize(false);
+  let tries = 0, next = 0, mistakes = 0;
+  const cat = catOfGame(g.type);
+  const ph = $('qPhoto'); ph.innerHTML = ''; ph.className = 'q-photo gamemode'; ph.style.setProperty('--gc', cat.c);
+  $('qName').textContent = g.q; $('qMeta').textContent = `${cat.ic} ${cat[lang]}`; $('qNameArea').classList.add('show'); $('qcard').classList.add('show');
+  const showEl = document.createElement('div'); showEl.className = 'game-show'; ph.appendChild(showEl);
+  const box = document.createElement('div'); box.className = 'kid-game-container'; ph.appendChild(box);
+  const secret = g.ansText ? ` الإجابة الصحيحة (سر، متقوليهاش): ${g.ansText}.` : '';
+  const judge = ' التطبيق هو اللي بيصحّح الدوس على الشاشة، فمتقولش "صح" أو "غلط" من عندك أبدًا. لو جاوب بصوته قارن بالإجابة السرية بس: لو طابقت قوله إن الأفضل يدوس على الشاشة، ولو متطابقتش قوله "قربت" وشجعه يدوس. متستخدمش أي تاج. ';
+
+  const finish = (ok, first) => {
+    K.games++; let up = false;
+    if (ok) {
+      K.correct++; K.stars++; K.points += first ? 15 : 10;
+      const lv = Math.min(5, (S.persona === 'adult' ? 3 : 1) + Math.floor(K.points / 60)); up = lv > K.level; K.level = lv;
+      triggerReaction('happy'); popScore('+1 ⭐'); bump('starBadge');
+      if (!A) { spawnBubbles(); if (up) popFloatingEmojis(); }
+    } else { K.points += 2; triggerReaction('sad', 2000); }   // a wrong answer never lowers stars or level
+    updateHud(); box.style.pointerEvents = 'none';
+    const okNote = A
+      ? `[${who} حل اللعبة صح${first ? ' من أول مرة' : ''}${up ? ' ووصل لمستوى أصعب' : ''}. علّق بجملة دافية ومتحمسة قصيرة، وبعدين اسأله سؤال فضولي بسيط عن حياته أو عن حاجة فاكرها، وقوله لو عايز لعبة تانية يختار من تحت. متستخدمش أي تاج. متقرأش الأقواس.]`
+      : `[${who} حل اللعبة صح${first ? ' من أول مرة' : ''}${up ? ' ووصل لمستوى أصعب' : ''}. احتفل معاه بجملة قصيرة جدًا، وبعدين اسأله: تحب لعبة تانية؟ اختار من تحت. متستخدمش أي تاج. متقرأش الأقواس.]`;
+    const failNote = A
+      ? `[${who} مقدرش يحلها المرة دي ومفيش مشكلة خالص. طمّنه بلطف جدًا وقوله الإجابة (${g.ansText})، وبعدين اسأله سؤال فضولي بسيط واقترح يجرب لعبة تانية من تحت. متستخدمش أي تاج. متقرأش الأقواس.]`
+      : `[${who} مقدرش يحلها المرة دي ومفيش مشكلة خالص. طمّنه بلطف جدًا وقوله الإجابة (${g.ansText})، وبعدين اسأله: تحب نجرب لعبة تانية؟ اختار من تحت. متستخدمش أي تاج. متقرأش الأقواس.]`;
+    tell(ok ? okNote : failNote);
+    gameTimers.push(setTimeout(() => {
+      endGameUi(); conversationPhase = 'FREE_CHAT'; act = { n: 0, cap: A ? 3 : 3 }; setStatus('listening');
+    }, 2400));
+  };
+  const wrong = b => {
+    tries++; playWrongSound(); triggerReaction('sad', 1200);
+    b.classList.add('bad', 'shake'); setTimeout(() => b.classList.remove('shake'), 450);
+    if (tries >= 2) { [...box.children].forEach(x => { if (x._v === g.ans) x.classList.add('ok'); }); finish(false, false); }
+    else tell(A ? '[اليوزر اختار غلط. شجعه بجملة قصيرة ودافية وادّيله تلميح بسيط من غير ما تقول الإجابة. متستخدمش أي تاج. متقرأش الأقواس.]' : '[الطفل اختار غلط. قوله "قربت جدًا! جرب تاني، أنت تقدر!" وادّيله تلميح بسيط من غير ما تقول الإجابة. متستخدمش أي تاج. متقرأش الأقواس.]');
+  };
+  const render = () => {
+    box.innerHTML = '';
+    if (g.type === 'match') {
+      showEl.textContent = ''; let open = [], matched = 0;
+      g.cards.forEach((e, i) => {
+        const b = document.createElement('div'); b.className = 'kid-game-item sm'; b.textContent = '❓'; b.style.animationDelay = (i * 50) + 'ms';
+        b.onclick = () => {
+          if (b.classList.contains('ok') || open.includes(b) || open.length >= 2) return;
+          b.textContent = e; open.push(b);
+          if (open.length < 2) return;
+          const [x, y] = open;
+          if (x.textContent === y.textContent) { x.classList.add('ok'); y.classList.add('ok'); open = []; if (++matched === g.cards.length / 2) finish(true, mistakes <= g.cards.length / 2); }
+          else { mistakes++; playWrongSound(); open.forEach(c => c.classList.add('shake')); gameTimers.push(setTimeout(() => { x.textContent = '❓'; y.textContent = '❓'; x.classList.remove('shake'); y.classList.remove('shake'); open = []; }, 800)); }
+        };
+        box.appendChild(b);
+      });
+      setStatus('waitingYou'); return;
+    }
+    showEl.textContent = g.after !== undefined ? g.after : (g.show || '');
+    if (g.q2) $('qName').textContent = g.q2;
+    g.opts.forEach((o, i) => {
+      const b = document.createElement('div'); b.className = 'kid-game-item' + ((g.type === 'wordodd' || g.type === 'trivia') ? ' wd' : '') + (g.small ? ' sm' : ''); b.textContent = o.t; b._v = o.v; b.style.animationDelay = (i * 60) + 'ms';
+      b.onclick = () => {
+        if (b.classList.contains('ok') || b.classList.contains('bad')) return;
+        if (g.type === 'order') {
+          if (o.v === g.seq[next]) { b.classList.add('ok'); if (++next >= g.seq.length) finish(true, mistakes === 0); }
+          else { mistakes++; playWrongSound(); b.classList.add('bad', 'shake'); setTimeout(() => b.classList.remove('bad', 'shake'), 500); if (mistakes >= 3) finish(false, false); }
+        } else if (o.v === g.ans) { b.classList.add('ok'); finish(true, tries === 0); }
+        else wrong(b);
+      };
+      box.appendChild(b);
+    });
+    setStatus('waitingYou');
+  };
+  if (g.type === 'vanish') {
+    const hold = g.hold; showEl.textContent = g.preview;
+    tell(`[لعبة الذاكرة: الحاجات ظاهرة ${Math.round(hold / 1000)} ثواني. قول "بص كويس وافتكر!" بس. متستخدمش أي تاج. متقرأش الأقواس.]`);
+    gameTimers.push(setTimeout(() => { render(); cutAI(); tell(`[الحاجة اختفت من الشاشة. اسأله بجملة قصيرة: إيه اللي اختفى؟${secret}${judge}متقرأش الأقواس.]`); }, hold));
+  } else {
+    render();
+    tell(`[ظهرت على الشاشة لعبة: ${g.q} ${g.show || ''}.${secret} قول جملة قصيرة جدًا تدعوه يجاوب بالدوس على الشاشة. متقولش الإجابة.${judge}متقرأش الأقواس.]`);
+  }
+}
+
+/* ===== Fixed game panel (always visible) ===== */
+let curCat = 'memory';
+function renderPanel() {
+  const map = CAT_GAMES[S.persona];
+  $('gpTitle').textContent = I18N[lang].pickGame;
+  const tabs = $('gpTabs'); tabs.innerHTML = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button'); b.className = 'gp-tab' + (c.id === curCat ? ' on' : ''); b.style.setProperty('--cc', c.c);
+    b.innerHTML = `<span class="ti">${c.ic}</span><span>${c[lang]}</span>`;
+    b.onclick = () => { curCat = c.id; renderPanel(); };
+    tabs.appendChild(b);
+  });
+  const cat = CATS.find(c => c.id === curCat), grid = $('gpGrid'); grid.innerHTML = ''; grid.style.setProperty('--cc', cat.c);
+  map[curCat].forEach((id, i) => {
+    const g = GAMES[id], b = document.createElement('button'); b.className = 'gp-card'; b.dataset.id = id; b.style.animationDelay = (i * 70) + 'ms';
+    b.innerHTML = `<span class="gi">${g.ic}</span><span>${g[lang]}</span>`;
+    b.onclick = () => { if (session) launchGame(id); };
+    grid.appendChild(b);
+  });
+  markSel();
+}
+function markSel() { document.querySelectorAll('.gp-card').forEach(c => c.classList.toggle('sel', !!selGame && c.dataset.id === selGame)); }
+function syncPanel() { $('gpanel').classList.toggle('off', !session); }
+function hintPanel() {
+  const p = $('gpanel'); p.classList.remove('hint'); void p.offsetWidth; p.classList.add('hint');
+  setTimeout(() => p.classList.remove('hint'), 6500);
+}
+
+/* ===== Secret reference (riddles / proverbs WITH correct answers) so Omega never judges by guessing ===== */
+const RIDDLES_KID = [['حاجة بتطلع في السما بالليل وبتنور وشكلها بيتغير','القمر'],['حيوان بيتنطط وودانه طويلة وبيحب الجزر','الأرنب'],['ليها عقارب وبتقولنا الوقت','الساعة'],['فاكهة صفرا طويلة وبتتقشر','الموزة'],['حيوان كبير أوي وليه خرطوم طويل','الفيل'],['حشرة صغيرة بتطير وبتعمل العسل','النحلة'],['بتنزل من السما وبتبل الشارع','المطر'],['بنكتب بيه وبيتبري','القلم الرصاص']];
+const RIDDLES_ADULT = [['ليه أسنان ومبيعضش','المشط'],['بيت أبيض مفيهوش باب ولا شباك وجواه حاجة صفرا زي الدهب','البيضة'],['كل ما تاخد منه أكتر بيكبر','الحفرة'],['ليه عقارب ومبيلسعش','الساعة'],['شيء كل ما زاد نقص','العمر'],['بيطلع من العين وبينزل على الخدود','الدمعة']];
+const PROVERBS = [['الصبر','مفتاح الفرج'],['العلم في الصغر','كالنقش على الحجر'],['الطيور على أشكالها','تقع'],['اللي يعيش','ياما يشوف'],['الجار','قبل الدار'],['إن فاتك الميري','اتمرغ في ترابه'],['اللي مالوش كبير','يشتري له كبير'],['الباب اللي يجيلك منه الريح','سده واستريح'],['العصفور اللي في الإيد','أحسن من عشرة على الشجرة'],['اللي بيته من زجاج','ميحدفش الناس بالطوب'],['القرد','في عين أمه غزال'],['مصائب قوم','عند قوم فوائد']];
+function refNote() {
+  const A = S.persona === 'adult';
+  const R = pick(A ? RIDDLES_ADULT : RIDDLES_KID, 6).map((r, i) => `${i + 1}) ${r[0]} ← الإجابة الصحيحة: ${r[1]}`).join('\n');
+  const P = A ? '\nأمثال (قول البداية بس واستنى الإكمال): ' + pick(PROVERBS, 8).map(p => `"${p[0]}" ← الإكمال الصحيح: ${p[1]}`).join(' | ') : '';
+  return `\n\n[مرجع سري من التطبيق، متقراهوش بصوت عالي ومتقولش إنه موجود. ألغاز:\n${R}${P}\nقواعد: لما حد يطلب لغز${A ? ' أو يوافق على الأمثال' : ''} استخدم من القايمة دي بس، واحد ورا التاني، واسأل واستنى. قارن إجابته بالإجابة الصحيحة المكتوبة: لو طابقت (حتى بصياغة مختلفة) ابدأ ردك بـ [HAPPY]. لو لأ ابدأ بـ [WRONG] وقول "قربت" وادّيله تلميح من غير الإجابة، ولو غلط مرتين قول الإجابة بلطف. متقولش صح غير لو طابقت فعلاً. الرد دلوقتي هو الجملة المطلوبة بس.]`;
+}
+
+/* ====================================================
+   SESSION STATE
+==================================================== */
+let session = null;
+let audioStream = null;
+let audioContext = null;
+let processor = null;
+let source = null;
+let nextPlayTime = 0;
+let isConnecting = false;
+
+let allSessionMemories = [];
+let currentMemoryIndex = 0;
+let memorySessionActive = false;
+
+let kidMemories = [];
+let kidMemoriesLoaded = false;
+let kidMemoryIdx = 0;
+let kidTurnCount = 0;
+let kidMemoryActive = false;
+const KID_TURNS_BETWEEN_MEMORIES = 3;
+
+let conversationPhase = "IDLE";
+const aiTextEl = $('aiText');
+
+let photoHideTimer = null;
+const ADULT_PHOTO_MS = 40000;    // adult photo MUST disappear: normally after the photo talk, otherwise this timer forces it + the menu
+const KID_PHOTO_MS = 150000;
+
+/* ====================================================
+   AUDIO HELPERS
+==================================================== */
+function floatTo16BitPCM(float32Array) {
+  const int16Array = new Int16Array(float32Array.length);
+  for (let i = 0; i < float32Array.length; i++) {
+    const sample = Math.max(-1, Math.min(1, float32Array[i]));
+    int16Array[i] = sample < 0 ? sample * 32768 : sample * 32767;
+  }
+  return int16Array;
+}
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+function base64ToInt16(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
+}
+function afterAudioPlayback(callback) {
+  const remainingTime = audioContext ? Math.max(0, nextPlayTime - audioContext.currentTime) : 0;
+  window.setTimeout(() => { if (session) callback(); }, remainingTime * 1000 + 150);
+}
+
+/* ====================================================
+   LOAD MEMORIES
+==================================================== */
+async function loadAllAdultMemories() {
+  const all = [];
+  try {
+    const res = await fetch("/api/session-memories");   // fixed (static) photos come first
+    if (res.ok) { const list = await res.json(); list.forEach(m => all.push({ ...m, _source: "static" })); }
+  } catch (e) { console.error("static memories load:", e); }
+  try {
+    const res = await fetch("/api/memories");
+    if (res.ok) { const list = await res.json(); list.forEach(m => all.push({ ...m, _source: "bank" })); }
+  } catch (e) { console.error("bank memories load:", e); }
+  allSessionMemories = all;
+  dbg('memories loaded: ' + all.length);
+}
+async function loadKidMemoriesIfNeeded() {
+  if (kidMemoriesLoaded) return;
+  kidMemoriesLoaded = true;
+  try {
+    const res = await fetch("/api/memories");
+    if (res.ok) { const list = await res.json(); kidMemories = list.map(m => ({ ...m, _source: "bank" })); }
+  } catch (e) { console.error("kid memories load:", e); }
+}
+
+/* ====================================================
+   PHOTO DISPLAY
+==================================================== */
+function displayCurrentMemory(memory, titleText) {
+  if (photoHideTimer) { clearTimeout(photoHideTimer); photoHideTimer = null; }
+  let imgUrl = memory.imageUrl;
+  const direct = memory.image ? `/static_memories/${encodeURIComponent(memory.image)}` : null;
+  if (!imgUrl && direct) imgUrl = direct;
+  showCard(titleText || '', imgUrl, '', direct);
+  if (S.persona === 'adult') {
+    $('qPhoto').style.height = 'clamp(120px, 28vh, 230px)';   // fits small screens (the game panel stays visible)
+    document.querySelector('.main-call').classList.add('photo-on');
+    setTimeout(() => { try { $('qcard').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 150);   // the photo must be IN VIEW, not below the fold
+    setTimeout(() => { try { $('qcard').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 900);
+  }
+  photoHideTimer = setTimeout(() => {
+    if (S.persona === 'adult' && conversationPhase === 'PHOTO_TALK') { afterAudioPlayback(() => finishPhotoTalk()); return; }   // forced: photo disappears, menu is offered
+    hideCurrentMemory();
+    if (S.persona === 'kid' && session && kidMemoryActive) { kidMemoryActive = false; tell('[الصورة اتشالت من الشاشة] كمل محادثة عادية مع الطفل بطريقة ودودة. ممكن تقترح فزورة أو سؤال تعليمي.'); }
+  }, S.persona === 'adult' ? ADULT_PHOTO_MS : KID_PHOTO_MS);
+}
+function hideCurrentMemory() {
+  if (photoHideTimer) { clearTimeout(photoHideTimer); photoHideTimer = null; }
+  document.querySelector('.main-call').classList.remove('photo-on');
+  if (!gameActive) {
+    $('qcard').classList.remove('show');
+    $('qPhoto').innerHTML = ''; $('qPhoto').className = 'q-photo'; $('qPhoto').style.height = '';
+    $('qName').textContent = ''; $('qMeta').textContent = '';
+    if (!S.speaking && !S.isReacting) refreshAvatarSize();
+  }
+}
+
+/* ===== The menu Omega offers (adult) =====
+   NOTE: the question itself never contains the "يلا ..." trigger phrases, so the app only reacts to the real choice. */
+const CHAT_NOTE = '[الصورة اتشالت من الشاشة. علّق على آخر كلام قاله بجملة قصيرة، وبعدها قول بالظبط: "يلا ندردش سوا شوية" وبعدها اسأله سؤال واحد بسيط عن حياته، وكمل معاه دردشة طبيعية. متقرأش الأقواس.]';
+const KEEP_CHAT_NOTE = '[كمل معاه دردشة طبيعية ودافية: علّق على كلامه واسأله سؤال واحد مرتبط بيه. متقرأش الأقواس.]';
+const menuNote = (withPhoto, pre, exact) =>
+  `[${pre} وبعدين ${withPhoto ? (exact ? 'اسأله السؤال ده بالظبط وبنفس الكلمات: "إيه رأيك؟ تحب نكمل نتفرج على باقي الصور ونفتكر ذكريات تانية؟ ولا نقول أمثال مع بعض ونشوف لسه فاكرها ولا لأ؟ ولا تحب نلعب لعبة؟"' : 'اسأله بحماس وفضول وبصيغة مختلفة كل مرة: تحب نكمل نتفرج على باقي الصور ونفتكر ذكريات تانية، ولا نقول أمثال مع بعض ونشوف لسه فاكرها ولا لأ، ولا نلعب لعبة، ولا ندردش شوية؟') : 'اسأله بحماس وفضول وبصيغة مختلفة كل مرة: تحب نقول أمثال مع بعض ونشوف لسه فاكرها ولا لأ، ولا أقولك لغز، ولا نلعب لعبة، ولا ندردش شوية؟'} (سؤال واحد بس، ومن غير ما تقول كلمة "يلا" في السؤال). واستنى رده. لو اختار لعب قول بالظبط: "يلا بينا! اضغط على أي لعبة تعجبك من الألعاب اللي تحت واختار اللي تحبه." وبس. لو اختار أمثال قول بالظبط: "يلا نقول أمثال" وبعدها على طول قول بداية أول مثل من المرجع (جزء من المثل بس) وخليه يكمله، وتفاعل مع إجابته. لو اختار لغز قول لغز واحد من المرجع واستنى إجابته. لو اختار دردشة قول بالظبط: "يلا ندردش" وبعدها على طول اسأله سؤال فضولي واحد.${withPhoto ? ' لو اختار يكمل الصور قول بالظبط: "يلا نشوف ذكرى تانية" وبس.' : ''} متقرأش الأقواس.]`;
+
+/* ===== The menu Omega offers (kid): play / chat / learn something new ===== */
+const KID_MENU_NOTE =
+  '[اسأله سؤال واحد بس (من غير ما تقولي كلمة "يلا" ومن غير كلمة "تحت" في السؤال): "تحب نلعب، ولا ندردش، ولا نتعلم معلومة جديدة؟" واستني رده. لو اختار نلعب قولي بالظبط: "يلا اختار لعبة من تحت" وبس. لو اختار ندردش قولي بالظبط: "يلا ندردش" وبعدها على طول اسأليه سؤال بسيط عن اللي بيحبه. لو اختار نتعلم قولي بالظبط: "يلا نتعلم حاجة جديدة" وبعدها على طول قوليله معلومة واحدة صغيرة وسهلة واسأليه سؤال بسيط عليها. لو طلب لغز استخدمي المرجع. متقرأيش الأقواس.]';
+
+/* ===== KID FLOW: "how are you today?" -> short reply -> menu (play / chat / learn) -> follows his choice ===== */
+function startKidsFlow() {
+  if (!session) return;
+  hideCurrentMemory(); memorySessionActive = false; conversationPhase = "KID_GREETING"; setStatus('listening'); setAvatarSize(true);
+  act = null; userBuf = ""; userAnswered = false;
+  tell('ابدأي بجملة ترحيب قصيرة جدًا وبصوت رقيق وحنين، وقولي بالظبط: "أهلاً يا بطل! أنا أوميجا. عامل إيه النهارده؟" وبعدها اسكتي واستني رده. متسأليش عن أي حاجة تانية ومتعرضيش اختيارات.' + refNote());
+}
+async function showKidMemoryPhoto() {
+  if (!session || S.persona !== 'kid' || kidMemoryIdx >= kidMemories.length) return;
+  const memory = kidMemories[kidMemoryIdx++];
+  try {
+    const res = await fetch(`/api/memories/${encodeURIComponent(memory.id)}/context`);
+    if (!res.ok) return;
+    const ctx = await res.json();
+    kidMemoryActive = true; displayCurrentMemory(memory, ctx.title);
+    tell(`[صورة من بنك الذكريات ظاهرة على الشاشة]\nالعنوان: ${ctx.title}\nالوصف: ${ctx.description || ''}\n\nاسأل الطفل بلطف: "تعرف دي مين؟" أو "تعرف المكان ده؟". لو شخص (ماما/بابا/أخ/أخت/جدو/تيتا) علّمه الكلمة بالإنجليزي واسأله يكررها. لو مكان اسأله "إيه اسم المكان ده؟". سؤال واحد في المرة. متقرأش الأقواس.`);
+  } catch (e) { console.error(e); }
+}
+function maybeShowKidMemory() {
+  if (S.persona !== 'kid' || !session || kidMemoryActive || gameActive || act) return;
+  if (kidMemoryIdx >= kidMemories.length) return;
+  if (++kidTurnCount < KID_TURNS_BETWEEN_MEMORIES) return;
+  kidTurnCount = 0; showKidMemoryPhoto();
+}
+
+/* ===== ADULT FLOW: greeting -> user replies -> fixed photo appears right away (no permission asked)
+        -> Omega asks about the photo details -> photo disappears -> menu
+        (more memories / chat / proverbs / play) -> keeps talking with the same warmth ===== */
+function startMemoryFlow() {
+  if (!session) return;
+  hideCurrentMemory(); memorySessionActive = false; currentMemoryIndex = 0; photoTurns = 0; conversationPhase = "GREETING";
+  userBuf = ""; userAnswered = false; idleCount = 0;
+  clearTimeout(photoGuard); photoGuard = setTimeout(() => { if (S.viewed === 0) goPhotoNow(false); }, 45000);   // guard: the photo ALWAYS appears even if a turn event is missed
+  introSpoken = false;
+  tell('ابدأ المحادثة بالعامية المصرية الدافية وقل: "إزيك؟ عامل إيه النهارده؟" ثم توقف وانتظر رده. جملة السلام بس. ولما يرد عليك (مهما كان رده) ردك يكون: تعليق دافي قصير جدًا على كلامه (كلمتين أو تلاتة، من غير أي سؤال خالص)، وبعدها قول بالظبط: "يلا نفتكر شوية ذكريات حلوة مع بعض" وبس، من غير أي سؤال تاني ومن غير أي كلام زيادة. متقرأش الأقواس.');
+  setStatus('listening'); setAvatarSize(true);
+}
+async function showNextAdultMemory(first) {
+  if (!session) return;
+  if (!allSessionMemories.length && currentMemoryIndex === 0) { try { await loadAllAdultMemories(); } catch (e) {} }
+  const memory = allSessionMemories[currentMemoryIndex];
+  dbg('showNextAdultMemory index=' + currentMemoryIndex + ' available=' + allSessionMemories.length);
+  if (!memory) {
+    conversationPhase = 'OFFER'; hideCurrentMemory(); act = null;
+    tell(KEEP_CHAT_NOTE);
+    return;
+  }
+  const url = memory._source === "bank" ? `/api/memories/${encodeURIComponent(memory.id)}/context` : `/api/session-memories/${encodeURIComponent(memory.id)}/context`;
+  try {
+    let d;
+    try { const r = await fetch(url); if (!r.ok) throw new Error('ctx'); d = await r.json(); }
+    catch (e) { dbg('photo context FAILED: ' + e.message); console.warn('photo context failed, showing the photo anyway', e); d = { title: '', description: '', questions: [] }; }
+    if (!session) return;
+    act = null; gameTimers.forEach(clearTimeout); gameTimers = []; if (gameActive) endGameUi();
+    dbg('showing photo ' + memory.id + ' | imageData from server: ' + (d.imageData ? 'yes' : 'NO') + ' | url: ' + memory.imageUrl);
+    displayCurrentMemory(d.imageData ? { ...memory, imageUrl: d.imageData } : memory, ''); S.viewed++; S.curMemId = memory.id; photoTurns = 0;
+    conversationPhase = 'PHOTO_TALK'; memorySessionActive = true;
+    const qs = Array.isArray(d.questions) ? d.questions.slice(0, 3).map(q => '- ' + q).join('\n') : '';
+    const sayIntro = first && !introSpoken; introSpoken = false;
+    const photoNote = `[صورة ظاهرة دلوقتي على الشاشة قدام اليوزر.
+عنوانها: ${d.title}
+وصفها: ${d.description || ''}
+${qs ? 'أفكار أسئلة (اختار منها أو اتعمق من عندك):\n' + qs + '\n' : ''}${sayIntro ? 'قول الأول: "يلا نفتكر شوية ذكريات حلوة مع بعض" وبعدين ' : ''}علّق على الصورة بجملة قصيرة واسأله سؤال واحد بس عن تفاصيلها. بعد رده تفاعل مع كلامه واسأله سؤال واحد مرتبط بيه. متنطقش اسم ملف أو كود. متقرأش الأقواس.]`;
+    setTimeout(() => { if (session && conversationPhase === 'PHOTO_TALK' && S.curMemId === memory.id) tell(photoNote); }, PHOTO_LOOK_MS);
+  } catch (e) { console.error('photo:', e); currentMemoryIndex++; showNextAdultMemory(first); }
+}
+function finishPhotoTalk() {
+  if (!session || conversationPhase !== 'PHOTO_TALK') return;
+  hideCurrentMemory(); currentMemoryIndex++; memorySessionActive = false; conversationPhase = 'FREE_CHAT'; act = null;   // photo disappears -> she says "يلا ندردش سوا" -> natural chat
+  tell(CHAT_NOTE);
+}
+
+/* ====================================================
+   AUDIO ENGINE
+==================================================== */
+const MIC_RATE = 16000, OUT_RATE = 24000;
+const WORKLET_SRC = "class P extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true;}}registerProcessor('omega-mic',P);";
+let workletNode = null, muteGain = null, activeSources = new Set();
+let rsPos = 0, rsTail = new Float32Array(0), pend = [], pendLen = 0;
+let userStopped = false, reconnects = 0, sessionSeq = 0, connectedOnce = false;
+let userBuf = "", aiBuf = "", userAnswered = false;
+let modelBusy = false, dropOld = false, dropTimer = null, act = null, photoTurns = 0, farewellDone = null, pendingAct = null;
+const MAX_PHOTO_TURNS = 2;
+const PHOTO_LOOK_MS = 3000;   // the photo stays on screen alone for a moment BEFORE Omega asks anything
+let introSpoken = false;
+let idleTimer = null, idleCount = 0, greetTimer = null, greetDoneAt = 0, greetSpeakTimer = null, photoGuard = null;
+function goPhotoNow(delayAudio) {
+  if (!session || !['GREETING', 'WAITING_USER_GREETING'].includes(conversationPhase)) return;
+  clearTimeout(greetTimer); clearTimeout(greetSpeakTimer); clearTimeout(photoGuard);
+  userBuf = ""; userAnswered = false; conversationPhase = "PHOTO_INTRO";
+  dbg('photo trigger fired');
+  if (delayAudio) afterAudioPlayback(() => showNextAdultMemory(true)); else showNextAdultMemory(true);
+}
+function clearIdle() { if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } }
+/* Omega never goes quiet: if the adult is silent for a while she pulls the conversation (max 2 nudges in a row) */
+function armIdle() {
+  clearIdle();
+  if (S.persona !== 'adult' || !session || gameActive || idleCount >= 2) return;
+  if (!['FREE_CHAT', 'OFFER', 'PHOTO_TALK'].includes(conversationPhase)) return;
+  idleTimer = setTimeout(() => {
+    if (!session || gameActive) return;
+    if (modelBusy || S.speaking) { armIdle(); return; }
+    idleCount++;
+    if (conversationPhase === 'PHOTO_TALK') tell('[اليوزر ساكت. شجعه بلطف وسهّل عليه السؤال أو ادّيله تلميح صغير عن الصورة. متقرأش الأقواس.]');
+    else tell('[اليوزر ساكت. اسأله سؤال بسيط وحنين عن حياته أو عن حاجة بيحبها. متقرأش الأقواس.]');
+  }, 11000);
+}
+function cutAI() {
+  stopPlayback(); S.speaking = false; stopTalkingAnimation(); aiBuf = ""; aiTextEl.classList.remove('show');
+  if (modelBusy) { dropOld = true; clearTimeout(dropTimer); dropTimer = setTimeout(() => { dropOld = false; modelBusy = false; }, 5000); }
+}
+function awardStar() {
+  K.correct++; K.stars++; K.points += 10;
+  const lv = Math.min(5, (S.persona === 'adult' ? 3 : 1) + Math.floor(K.points / 60)), up = lv > K.level; K.level = lv; updateHud(); bump('starBadge');
+  if (up && S.persona === 'kid') popFloatingEmojis();
+}
+
+function resample(input, inRate) {
+  const data = new Float32Array(rsTail.length + input.length);
+  data.set(rsTail); data.set(input, rsTail.length);
+  const r = inRate / MIC_RATE, out = []; let pos = rsPos;
+  while (pos + r <= data.length) {
+    const a = Math.floor(pos), b = Math.min(data.length, Math.max(a + 1, Math.ceil(pos + r)));
+    let s = 0; for (let i = a; i < b; i++) s += data[i];
+    out.push(s / (b - a)); pos += r;
+  }
+  const keep = Math.floor(pos); rsTail = data.slice(keep); rsPos = pos - keep;
+  return out;
+}
+function feedMic(f32) {
+  if (!session || !audioContext) return;
+  const out = resample(f32, audioContext.sampleRate);
+  pend.push(out); pendLen += out.length;
+  if (pendLen < 1600) return;
+  const all = new Float32Array(pendLen); let o = 0;
+  pend.forEach(a => { all.set(a, o); o += a.length; }); pend = []; pendLen = 0;
+  try {
+    session.sendRealtimeInput({ audio: { data: arrayBufferToBase64(floatTo16BitPCM(all).buffer), mimeType: `audio/pcm;rate=${MIC_RATE}` } });
+  } catch (e) { /* socket closing */ }
+}
+async function startCapture() {
+  source = audioContext.createMediaStreamSource(audioStream);
+  muteGain = audioContext.createGain(); muteGain.gain.value = 0;
+  try {
+    const url = URL.createObjectURL(new Blob([WORKLET_SRC], { type: 'application/javascript' }));
+    await audioContext.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+    workletNode = new AudioWorkletNode(audioContext, 'omega-mic');
+    workletNode.port.onmessage = e => feedMic(e.data);
+    source.connect(workletNode); workletNode.connect(muteGain);
+  } catch (e) {
+    console.warn("AudioWorklet unavailable, using ScriptProcessor fallback", e);
+    processor = audioContext.createScriptProcessor(4096, 1, 1);
+    processor.onaudioprocess = ev => feedMic(new Float32Array(ev.inputBuffer.getChannelData(0)));
+    source.connect(processor); processor.connect(muteGain);
+  }
+  muteGain.connect(audioContext.destination);
+}
+function playChunk(b64) {
+  if (!audioContext) return;
+  const pcm = base64ToInt16(b64);
+  const buf = audioContext.createBuffer(1, pcm.length, OUT_RATE);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 32768;
+  const p = audioContext.createBufferSource(); p.buffer = buf; p.connect(audioContext.destination);
+  const startAt = Math.max(audioContext.currentTime + 0.03, nextPlayTime);
+  p.onended = () => activeSources.delete(p);
+  activeSources.add(p); p.start(startAt); nextPlayTime = startAt + buf.duration;
+}
+function stopPlayback() {
+  activeSources.forEach(p => { try { p.onended = null; p.stop(); } catch (e) {} });
+  activeSources.clear();
+  nextPlayTime = audioContext ? audioContext.currentTime : 0;
+}
+async function resumeCtx() {
+  if (!audioContext) return;
+  try { await Promise.race([audioContext.resume(), new Promise(r => setTimeout(r, 1200))]); } catch (e) {}
+  if (audioContext.state !== 'running') armUnlock();
+}
+function armUnlock() {
+  setStatus('unlock');
+  const h = () => {
+    getSfxCtx();
+    if (audioContext) audioContext.resume().catch(() => {});
+    if (audioContext && audioContext.state === 'running') {
+      ['pointerdown', 'touchend', 'click'].forEach(ev => document.removeEventListener(ev, h, true));
+      if (session) setStatus('listening');
+    }
+  };
+  ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, h, true));
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && audioContext && audioContext.state !== 'running') audioContext.resume().catch(() => {});
+});
+window.addEventListener('offline', () => { if (session) setStatus('offline'); });
+window.addEventListener('online', () => { if (!session && !isConnecting && !userStopped && connectedOnce) startConversation(); });
+
+/* ====================================================
+   CONNECTION
+==================================================== */
+window.toggleConnection = async function() {
+  if (session || isConnecting) {
+    if (audioContext && audioContext.state !== 'running') { audioContext.resume().catch(() => {}); return; }
+    await stopConversation();
+  } else { reconnects = 0; await startConversation(); }
+};
+
+function showRetry(msgKey) {
+  setStatus(msgKey);
+  $('tapMicText').textContent = I18N[lang].reconnect;
+  $('tapMicBtn').classList.add('show'); $('tapMicBtn').disabled = false;
+}
+
+async function startConversation() {
+  if (isConnecting || session) return;
+  isConnecting = true; userStopped = false;
+  $('tapMicBtn').classList.remove('show'); setStatus('connecting');
+  const myId = ++sessionSeq;
+  try {
+    if (!navigator.onLine) throw new Error(I18N[lang].offline);
+    if (S.persona === 'kid') await loadKidMemoriesIfNeeded(); else await loadAllAdultMemories();
+
+    setStatus('micOn');
+    audioStream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    await resumeCtx();
+
+    setStatus('connecting');
+    const response = await fetch(`/api/token?mode=${S.persona}`);
+    if (!response.ok) throw new Error(I18N[lang].error);
+    const { token } = await response.json();
+    if (myId !== sessionSeq) return;
+
+    const ai = new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: "v1alpha" } });
+    const s = await ai.live.connect({
+      model: "gemini-2.5-flash-native-audio-preview-12-2025",
+      config: { responseModalities: [Modality.AUDIO], inputAudioTranscription: {}, outputAudioTranscription: {} },
+      callbacks: {
+        onopen: () => { if (myId === sessionSeq) setStatus('listening'); },
+        onmessage: m => { if (myId === sessionSeq) handleMessage(m); },
+        onerror: () => { if (myId === sessionSeq) console.error("Gemini socket error"); },
+        onclose: () => { if (myId === sessionSeq) handleClose(); }
+      }
+    });
+    if (myId !== sessionSeq) { try { s.close(); } catch (e) {} return; }
+    session = s;
+    await startCapture();
+    S.start = Date.now(); connectedOnce = true; reconnects = 0;
+    setAvatarSize(true); updateAvatarImage('listen'); setStatus('listening'); updateHud(); syncPanel();
+    setTimeout(() => { if (session && myId === sessionSeq) { if (S.persona === 'kid') startKidsFlow(); else startMemoryFlow(); } }, 600);
+  } catch (error) {
+    console.error(error);
+    const denied = error && (error.name === 'NotAllowedError' || error.name === 'NotFoundError');
+    await cleanupAudio(); session = null; syncPanel();
+    showRetry(denied ? 'micDenied' : 'error');
+  } finally {
+    isConnecting = false; $('tapMicBtn').disabled = false;
+  }
+}
+
+function handleClose() {
+  clearIdle(); clearTimeout(greetTimer); clearTimeout(greetSpeakTimer); clearTimeout(photoGuard);
+  session = null; memorySessionActive = false; kidMemoryActive = false; conversationPhase = "IDLE";
+  hideCurrentMemory(); endGameUi(); syncPanel(); S.speaking = false; stopTalkingAnimation(); setAvatarSize(true);
+  cleanupAudio();
+  if (userStopped) return;
+  if (reconnects < 2 && navigator.onLine) {
+    reconnects++; setStatus('reconnecting');
+    setTimeout(() => { if (!session && !isConnecting && !userStopped) startConversation(); }, 1200 * reconnects);
+  } else showRetry(navigator.onLine ? 'error' : 'offline');
+}
+
+async function cleanupAudio() {
+  stopPlayback();
+  if (workletNode) { try { workletNode.port.onmessage = null; workletNode.disconnect(); } catch (e) {} workletNode = null; }
+  if (processor) { try { processor.onaudioprocess = null; processor.disconnect(); } catch (e) {} processor = null; }
+  if (source) { try { source.disconnect(); } catch (e) {} source = null; }
+  if (muteGain) { try { muteGain.disconnect(); } catch (e) {} muteGain = null; }
+  if (audioStream) { try { audioStream.getTracks().forEach(t => t.stop()); } catch (e) {} audioStream = null; }
+  if (audioContext) { try { await audioContext.close(); } catch (e) {} audioContext = null; }
+  nextPlayTime = 0; rsPos = 0; rsTail = new Float32Array(0); pend = []; pendLen = 0;
+}
+
+async function stopConversation() {
+  clearIdle(); clearTimeout(greetTimer); clearTimeout(greetSpeakTimer); clearTimeout(photoGuard);
+  userStopped = true; sessionSeq++;
+  const old = session; session = null;
+  memorySessionActive = false; kidMemoryActive = false; conversationPhase = "IDLE";
+  hideCurrentMemory(); endGameUi(); syncPanel();
+  if (old) { try { await old.close(); } catch (e) {} }
+  await cleanupAudio();
+  S.speaking = false; updateAvatarImage('listen'); setAvatarSize(true);
+  $('tapMicText').textContent = I18N[lang].reconnect;
+  setStatus('ended'); $('tapMicBtn').classList.add('show'); $('tapMicBtn').disabled = false;
+}
+
+/* ====================================================
+   MESSAGE HANDLING
+==================================================== */
+function voiceDelay() { return audioContext ? Math.max(0, nextPlayTime - audioContext.currentTime) : 0; }
+
+function handleMessage(message) {
+  const sc = message.serverContent; if (!sc) return;
+  if (sc.inputTranscription?.text) { userBuf += sc.inputTranscription.text; userAnswered = true; idleCount = 0; clearIdle();
+    if (S.persona === 'adult' && conversationPhase === 'WAITING_USER_GREETING') { clearTimeout(greetSpeakTimer); greetSpeakTimer = setTimeout(() => goPhotoNow(true), 12000); } if (!S.speaking && !gameActive) setStatus('listening'); }
+  if (dropOld) { if (sc.interrupted || sc.turnComplete) { dropOld = false; modelBusy = false; clearTimeout(dropTimer); } return; }
+  if (sc.interrupted) { stopPlayback(); S.speaking = false; modelBusy = false; stopTalkingAnimation(); aiBuf = ""; if (!gameActive) setStatus('listening'); }
+  if (sc.outputTranscription?.text) {
+    modelBusy = true;
+    let t = sc.outputTranscription.text;
+    if (/\[HAPPY\]/i.test(t)) {   // correct riddle / proverb: reaction fires when the voice reaches it
+      t = t.replace(/\[HAPPY\]/gi, '');
+      setTimeout(() => { if (session) { awardStar(); triggerReaction('happy'); } }, voiceDelay() * 1000);
+    }
+    if (/\[WRONG\]/i.test(t)) {   // wrong riddle / proverb: sad reaction only (no counter on screen)
+      t = t.replace(/\[WRONG\]/gi, '');
+      setTimeout(() => { if (session) triggerReaction('sad', 1500); }, voiceDelay() * 1000);
+    }
+    t = t.replace(/\[(SAD|GAME)\]/gi, '');
+    aiBuf += t; aiTextEl.textContent = aiBuf.slice(-180); aiTextEl.classList.add('show');
+    if (pendingAct === null) {
+      // every trigger needs the exact "يلا ..." phrase, so the menu question itself can never trigger anything
+      if (S.persona === 'adult' && conversationPhase === 'WAITING_USER_GREETING' && /يلا\s*نفتكر/.test(aiBuf)) pendingAct = 'intro';
+      else if (S.persona === 'adult' && /يلا\s*نشوف\s*ذكرى/.test(aiBuf)) pendingAct = 'photo';
+      else if (S.persona === 'adult' && /يلا\s*نقول\s*[أاإ]مثال/.test(aiBuf)) pendingAct = 'proverb';
+      else if (/يلا\s*ندردش/.test(aiBuf)) pendingAct = 'chat';
+      else if (S.persona === 'kid' && /يلا\s*نتعلم/.test(aiBuf)) pendingAct = 'learn';
+      else if (S.persona === 'adult' && /يلا\s*بينا|اللي\s*تحت|من\s*تحت/.test(aiBuf)) pendingAct = 'games';
+      else if (/من\s*تحت/.test(aiBuf)) pendingAct = 'games';
+    }
+  }
+  for (const part of (sc.modelTurn?.parts || [])) {
+    if (part.inlineData?.data && audioContext) {
+      modelBusy = true; clearIdle();
+      if (!S.speaking) { S.speaking = true; startTalkingAnimation(); setStatus('speaking'); }
+      playChunk(part.inlineData.data);
+    }
+  }
+  if (sc.turnComplete) { modelBusy = false; onTurnComplete(); }
+}
+
+function onTurnComplete() {
+  aiBuf = "";
+  const rem = voiceDelay();
+  setTimeout(() => {   // avatar/status follow the REAL end of the voice
+    if (modelBusy || !audioContext || nextPlayTime > audioContext.currentTime + 0.05) return;
+    S.speaking = false; stopTalkingAnimation(); setAvatarSize(bigAvatar());
+    if (!gameActive) setStatus('listening');
+    armIdle();
+  }, rem * 1000 + 150);
+
+  if (farewellDone) { const f = farewellDone; farewellDone = null; afterAudioPlayback(f); return; }
+
+  if (pendingAct) {
+    const a = pendingAct; pendingAct = null; userBuf = ""; userAnswered = false;
+    afterAudioPlayback(() => {
+      if (a === 'intro') { introSpoken = true; goPhotoNow(false); }
+      else if (a === 'photo') showNextAdultMemory(false);
+      else if (a === 'games') { if (!gameActive) { hideCurrentMemory(); setStatus('pickGame'); } hintPanel(); }
+      else if (a === 'chat') { conversationPhase = 'FREE_CHAT'; act = S.persona === 'kid' ? { n: 0, cap: 5 } : null; }
+      else if (a === 'learn') { conversationPhase = 'FREE_CHAT'; act = { n: 0, cap: 6 }; }
+      else if (a === 'proverb') { conversationPhase = 'FREE_CHAT'; act = { n: 0, cap: 5 }; }
+    });
+    return;
+  }
+
+  // Ongoing talk (chat / learning / riddles / proverbs): talk together for a while, THEN offer the next step.
+  const wrapAct = () => {
+    if (!act || !userAnswered) return;
+    if (++act.n >= act.cap) {
+      act = null;
+      afterAudioPlayback(() => tell(S.persona === 'kid'
+        ? '[اتكلمنا كتير حلو. ختمه بجملة لطيفة وبعدين اسأله: تحب نلعب لعبة؟ لو قال أيوه أو عايز، قول بالظبط: "يلا اختار لعبة من تحت" وبس. لو قال لا كمل معاه كلام حلو أو لغز من المرجع. متقرأش الأقواس.]'
+        : KEEP_CHAT_NOTE));
+    }
+  };
+
+  if (S.persona === 'kid') {
+    const KP = conversationPhase;
+    if (KP === "KID_GREETING") {   // Omega finished saying hello + "how are you today?"
+      conversationPhase = "KID_WAIT"; userBuf = ""; userAnswered = false; setStatus('waitingYou'); return;
+    }
+    if (KP === "KID_WAIT") {       // the child answered, Omega gave one short reply -> now offer the menu
+      if (!userAnswered) return;
+      userBuf = ""; userAnswered = false; conversationPhase = "KID_MENU";
+      afterAudioPlayback(() => tell(KID_MENU_NOTE));
+      return;
+    }
+    if (KP === "KID_MENU") {       // waiting for his choice; if he answered without a recognised phrase, just keep chatting
+      if (!userAnswered) return;
+      conversationPhase = 'FREE_CHAT'; act = { n: 0, cap: 5 };
+    }
+    if (!act && userAnswered && /لغز|فزورة|حزر/.test(userBuf)) act = { n: 0, cap: 4 };
+    else wrapAct();
+    userAnswered = false; userBuf = ""; maybeShowKidMemory(); return;
+  }
+
+  // ===== ADULT =====
+  const P = conversationPhase;
+  if (P === "GREETING") {
+    conversationPhase = "WAITING_USER_GREETING"; userBuf = ""; userAnswered = false; setStatus('waitingYou'); greetDoneAt = Date.now();
+    clearTimeout(greetTimer);   // if no reply arrives at all, Omega still takes the lead and shows the photo
+    greetTimer = setTimeout(() => goPhotoNow(false), 20000);
+    return;
+  }
+  if (P === "WAITING_USER_GREETING") {
+    if (!userAnswered && Date.now() - greetDoneAt < 5000) return;   // a second finished turn = Omega already answered him
+    goPhotoNow(true);   // fixed photo appears right after the greeting exchange
+    return;
+  }
+  if (P === "PHOTO_TALK") {
+    if (!userAnswered) return;
+    userBuf = ""; userAnswered = false; photoTurns++; if (S.curMemId) S.discussed.add(S.curMemId);
+    if (photoTurns >= MAX_PHOTO_TURNS) afterAudioPlayback(() => finishPhotoTalk());
+    return;
+  }
+  if (!act && userAnswered && /لغز|فزورة|حزر/.test(userBuf)) act = { n: 0, cap: 5 };
+  else wrapAct();
+  userAnswered = false; userBuf = "";
+}
+
+/* ====================================================
+   END-OF-CALL SUMMARY
+==================================================== */
+function fmtTime(sec) { return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }
+function showSummary(sec) {
+  const T = I18N[lang], kid = S.persona === 'kid', ar = lang === 'ar';
+  const rows = kid
+    ? [[fmtTime(sec), T.time], [K.games, T.games], [K.correct, T.correct], [K.stars, T.stars], [K.level, T.level]]
+    : [[fmtTime(sec), T.time], [S.viewed, T.viewed], [K.games, T.games], [K.stars, T.stars]];
+  $('endTitle').textContent = kid ? T.endTitleKid : T.endTitle;
+  $('endDesc').textContent = kid ? T.endDescKid : (K.stars > 0
+    ? (ar ? `ذاكرتك اشتغلت حلو النهاردة وجمعت ${K.stars} نجوم ⭐ فخور بيك، ونكمل المرة الجاية.` : `Your memory worked nicely today and you earned ${K.stars} stars ⭐ Proud of you. See you next time.`)
+    : T.endDesc);
+  $('endBtn').textContent = T.home;
+  $('endStats').innerHTML = rows.map(r => `<div class="stat"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+  $('end').classList.add('show');
+  if (kid || K.stars > 0) triggerReaction('happy', 2500);
+}
+async function farewell() {
+  if (!session) return;
+  cutAI(); setStatus('speaking');
+  const note = S.persona === 'kid'
+    ? `[الطفل هيقفل المكالمة. قولي وداع دافي ومرح ولطيف في تلات جمل قصيرة بصوتك الرقيق: امدحيه زي "يا سلام عليك! إنت النهارده كنت بطل بجد، وعملت شغل ممتاز!"${K.stars ? ' وقوليله إنه كسب ' + K.stars + ' نجوم' : ''}، وبعدها قولي إنه هيوحشك أوي وإن شاء الله تكملوا لعب وحكايات مع بعض مرة تانية، وختمي بـ "سلام يا بطل!". متسأليش أي أسئلة. متستخدميش أي تاج. متقرأيش الأقواس.]`
+    : `[اليوزر هيقفل المكالمة. قول وداع دافي قصير (جملتين بالكتير) فيه تشجيع وشكر على وقته${K.stars ? '، وقوله إنه جمع ' + K.stars + ' نجوم' : ''}، وإنك مستني تكمل معاه المرة الجاية. متسألش أسئلة. متستخدمش أي تاج. متقرأش الأقواس.]`;
+  await new Promise(res => { farewellDone = res; tell(note); setTimeout(res, 16000); });
+  farewellDone = null;
+  const left = voiceDelay();   // never cut the goodbye: wait until the voice really finished
+  if (left > 0) await new Promise(r => setTimeout(r, left * 1000 + 250));
+}
+async function endCall() {
+  const sec = connectedOnce ? Math.round((Date.now() - S.start) / 1000) : 0;
+  if (!connectedOnce) { await stopConversation(); window.location.href = 'home.html'; return; }
+  $('closeBtn').disabled = true;
+  if (session && !isConnecting) await farewell();
+  await stopConversation();
+  setStatus('ended'); showSummary(sec);
+}
+
+/* ====================================================
+   BUTTONS
+==================================================== */
+$('closeBtn').addEventListener('click', endCall);
+$('endBtn').addEventListener('click', () => { window.location.href = 'home.html'; });
+
+/* ====================================================
+   INIT
+==================================================== */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('tapMicText').textContent = I18N[lang].tapStart;
+  $('lblTime').textContent = I18N[lang].time;
+}
+S.persona = pickPersona();
+if (S.persona === 'adult') K.level = 3;   // adults start at a demanding level
+setPersona(S.persona, false);
+applyLang(); updateHud(); renderPanel(); syncPanel();
+
+document.addEventListener('click', () => { getSfxCtx(); }, { once: true });
+document.addEventListener('touchstart', () => { getSfxCtx(); }, { once: true });
+
+window.addEventListener('pagehide', () => {
+  userStopped = true; sessionSeq++;
+  try { if (session) session.close(); } catch (e) {}
+  try { if (audioStream) audioStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  try { if (photoHideTimer) clearTimeout(photoHideTimer); } catch (e) {}
+});
+
+// Auto-start the call on page entry. If the browser blocks audio or the mic, a single tap button appears.
+setStatus('connecting');
+startConversation();
+</script>
+
+</body>
+</html>
